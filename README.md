@@ -2,7 +2,7 @@
 
 Agent skills by Albert Schilling. So far, one set: **the Factory**, an agent workflow that turns an issue into a pull request through fixed phases, stops whenever it needs a person's decision, and records every answer so the same question isn't asked twice. It aims to produce trust and quality, not only features.
 
-The Factory is **experimental**. It is in use in [Bardery](https://github.com/albert-schilling/bardery) and [Poligent](https://github.com/albert-schilling/poligent), and changes as their runs show what's missing. The decisions behind it are recorded in Bardery: [grilling session 3](https://github.com/albert-schilling/bardery/blob/main/docs/grilling/2026-11-04-factory-session.md) (its shape) and [session 4](https://github.com/albert-schilling/bardery/blob/main/docs/grilling/2026-11-05-factory-extraction.md) (this repository), with the [research](https://github.com/albert-schilling/bardery/blob/main/docs/research/2026-10-21-software-factory.md) they rest on.
+The Factory is **experimental**. It is in use in [Bardery](https://github.com/albert-schilling/bardery) and [Poligent](https://github.com/albert-schilling/poligent), and changes as their runs show what's missing. The decisions behind it are recorded in Bardery: [grilling session 3](https://github.com/albert-schilling/bardery/blob/main/docs/grilling/2026-11-04-factory-session.md) (its shape) and [session 4](https://github.com/albert-schilling/bardery/blob/main/docs/grilling/2026-11-05-factory-extraction.md) (this repository), with the [research](docs/research/software-factory.md) they rest on.
 
 ## Install
 
@@ -231,6 +231,13 @@ The project owns everything `factory-setup` writes into it (the config, the conv
 - **Stop**: a point where the Factory pauses for a person: planned at the Alignment Document, or raised by any phase that meets an open question.
 - **Risk Tier**: high, medium or low, set by the change's paths and raised by the planner. It decides whether a person reads the code.
 - **Friction**: a papercut an agent hit but didn't fix because it was outside its issue, filed as an issue.
+
+## Research
+
+What the Factory's design rests on, as a snapshot from October and November 2026:
+
+- [What practitioners do](docs/research/software-factory.md): 33 features of a software factory and where each comes from, with summaries of Matt Pocock, Kent C. Dodds, Birgitta Böckeler, David Tielke, John Ousterhout, Kent Beck, Dex Horthy, Gene Kim, Taiichi Ohno and the Claude Code team.
+- [Scientific papers from 2026](docs/research/software-factory-papers.md): 58 papers on maintainability of agent code, context files, harnesses, agent-written tests, review agents and knowing when to ask, and what they mean for a factory.
 
 ## Experiments
 

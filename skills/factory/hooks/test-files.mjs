@@ -47,7 +47,7 @@ function shellTargets(command, cwd) {
     const words = segment
       .trim()
       .match(/"[^"]*"|'[^']*'|\S+/g)
-      ?.map((word) => word.replace(/^['"]|['"]$/g, "")) ?? [];
+      ?.map((word) => word.replace(/['"]/g, "")) ?? [];
     while (words.length > 0 && (prefixes.has(words[0]) || /^\w+=/.test(words[0]))) words.shift();
     const [program = "", ...args] = words;
     if (program === "cd" || program === "pushd") {
@@ -98,13 +98,20 @@ function scriptFreeArgs(args) {
 }
 
 // Splits a command into its parts at `&&`, `||`, `;`, `|` and newlines, but not where one is inside
-// single or double quotes (`sed -i 's|a|b|' file`). Only simple quoting is followed.
+// single or double quotes (`sed -i 's|a|b|' file`). A backslash escapes the next character outside
+// quotes and inside double quotes, so `\"` opens no quote. When a quote is left open, the quoting
+// wasn't understood, so every separator splits: a misread can only deny too much, never too little.
 function splitCommand(command) {
   const parts = [];
   let part = "";
   let quote;
   for (let i = 0; i < command.length; i++) {
     const char = command[i];
+    if (char === "\\" && quote !== "'") {
+      part += command.slice(i, i + 2);
+      i++;
+      continue;
+    }
     if (quote !== undefined) {
       if (char === quote) quote = undefined;
     } else if (char === "'" || char === '"') {
@@ -117,6 +124,7 @@ function splitCommand(command) {
     }
     part += char;
   }
+  if (quote !== undefined) return command.split(/&&|\|\||[;|\n]/);
   parts.push(part);
   return parts;
 }

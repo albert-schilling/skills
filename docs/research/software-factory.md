@@ -6,43 +6,43 @@ A software factory here is a workflow in which coding agents turn an issue into 
 
 ## Features of a software factory
 
-What the sources do, collected as features. "Who does it" names where each idea comes from.
+What the sources do, collected as features F1–F33. "Who does it" names where each idea comes from.
 
 | # | Feature | Who does it |
 | --- | --- | --- |
-| G1 | **AFK loop:** agents pick up ready work and implement it without a human starting each session | Pocock (night shift, Ralph), Dodds (cloud agents) |
-| G2 | **Sandboxed, parallel implementers** on separate branches or worktrees, plus a merger | Pocock (Sandcastle), StrongDM, Warp |
-| G3 | **Machine-readable work queue:** tickets with native blocking links and triage states, so a planner can find the ready frontier | Pocock (`to-tickets`, `triage`), Warp, Ona |
-| G4 | **Separate reviewer agent** with its own context and the coding standards, which **commits fixes** instead of commenting | Pocock, Dodds (implementers ≠ reviewers) |
-| G5 | **Risk-graded merge policy:** one-way vs two-way door, blast radius; low risk merges on green checks, high risk waits for human | Pocock (merge danger), Dodds (`ship-pr` risk levels) |
-| G6 | **PR shepherd:** a loop that waits for CI and review bots, fixes or answers findings, re-arms timers, merges or parks | Dodds (`ship-pr`) |
-| G7 | **Defined stop points and question escalation:** the factory pauses where it is, asks a human, records the answer and continues | Warp (spec approval) |
-| G8 | **Automated learning loop:** friction filed as issues by agents, a scheduled agent fixes causes, repeated review comments become checks | Pocock (`retro`), Dodds (friction log, weekly gardening) |
-| G9 | **Entropy control on a schedule:** cleanup and deletion agents, architecture survey every few days | Dodds (legacy reaper, cleanup issues), Pocock, OpenAI |
-| G10 | **Verification the implementer can't see or game:** holdout scenarios, an LLM judge, digital twins of external services | StrongDM |
-| G11 | **Verification agents can run themselves:** per-PR previews, browser control, one authoritative local gate | Dodds (`validate`, `control-kody`, PR previews), OpenAI |
-| G12 | **Reversibility:** feature flags, tested rollback and disaster recovery, so more changes become two-way doors | Dodds |
-| G13 | **Context budget enforced:** a cap on `AGENTS.md`, topic pages loaded on demand | Dodds (20-line cap in CI), OpenAI ("a map, not an encyclopedia") |
-| G14 | **Cost and throughput visible:** spend per shipped change, throughput metrics | Dodds (cost in ship notes), Warp, StrongDM |
-| G15 | **Written conventions:** testing strategy and what makes a good test, naming, folder structure, clean code rules | Dodds (`docs/principles/`, `testing-principles.md`, `code-style.md`) |
-| G16 | **Per-PR quality ratchet:** each PR is judged on non-functional quality too (architecture, test quality, clean code), quality may only go up, and issues spotted outside the PR's scope are filed, not fixed | SonarSource "Clean as You Code" (new-code gate), Beck's _Tidy First?_ (structure and behaviour in separate changes) |
-| G17 | **Test strength measured:** mutation testing on changed code, not only coverage | Böckeler (Stryker, incremental) |
-| G18 | **Check messages written for agents:** each failing rule says why and how to fix, and when an exception is allowed | Böckeler (custom ESLint formatter, dependency-rule messages), Dodds ("put the why in the checker message") |
-| G19 | **Sensor history and trends:** which checks fail, whether they fail less over time, which never fire | Böckeler (`sensors-cli`) |
-| G20 | **Context correction after every change:** the agent lists patterns and decisions the session used that the guides don't describe yet, and the guides are updated | Tielke (Context/Harness Correction Development), Pocock (`retro`) |
-| G21 | **Tests derived from acceptance criteria, independent of the code:** a separate step writes them from the spec before implementation | Tielke, StrongDM (holdout scenarios), Böckeler (Approved Scenarios) |
-| G22 | **Structural and behavioural changes in separate commits**, each commit labelled as one or the other, structure first | Beck (_Tidy First?_, his augmented-coding prompt) |
-| G23 | **Cheat detection:** a check that flags deleted, skipped or weakened tests and assertions changed in the same PR as the code they test | Beck (agents delete tests to pass), Dodds (`ship-pr`: scrutinise assertion changes), Pocock (tests that can't fail) |
-| G24 | **Short alignment documents reviewed before code:** a design discussion (current and target state, patterns to follow, decisions, open questions) and a structure outline (signatures, types, vertical slices) | Horthy (QRSPI), Ousterhout (interface comments first) |
-| G25 | **Workflow steps as control flow, not instructions:** each phase is its own small prompt (under ~40 instructions); "ask questions" is a step with an output, not a sentence | Horthy (instruction budget of ~150–200 instructions) |
-| G26 | **Failure-pattern playbook:** named failure patterns with warning signs that trigger a stop, and an emergency procedure (stop agents, check version control, document the incident) | Kim & Yegge (failure patterns by loop), Beck (warning signs) |
-| G27 | **No silent breaking changes:** compatibility checks on public interfaces (API, schemas) in CI; a breaking change is a one-way door that stops for a human | Kim & Yegge ("bridge torching", accretion-only), Dodds (no breaking changes) |
-| G28 | **A halt the orchestrator honours:** any phase can write a halt with its reason to the issue; the factory stops dispatching that work until a human clears it, and doesn't restart until the root cause is known | Ohno (jidoka, andon), Hayashi (halt verdict file and workflow lock) |
-| G29 | **Standard work for the factory:** each phase's current best procedure is written down and versioned, so a deviation can be detected and an improvement measured against it | Ohno (standardised work as the basis of kaizen), Tielke (versioned context) |
-| G30 | **Reviewer findings that converge:** findings verified by a vote before posting, tagged Important / Nit / Pre-existing, every one answered (fixed or resolved with a reason), a cap on review rounds, diff-only re-review, no repeated findings | Claude Code team (code review) |
-| G31 | **`REVIEW.md` per area:** owners say what failure looks like there, cap nits, list paths to skip, require file-and-line evidence | Claude Code team |
-| G32 | **Incidents become evals for the reviewer and harness:** past reverts and incidents are replayed against every change to prompts, skills or model; a change that lowers the score is dropped | Claude Code team, Lance Martin (hillclimbing with a held-out split) |
-| G33 | **Guardrail metric for less human review:** track human time per change (approvals, comments, waiting) with revert and incident rate as the guardrail; widen zero-human merges only while the guardrail holds | Claude Code team |
+| F1 | **AFK loop:** agents pick up ready work and implement it without a human starting each session | Pocock (night shift, Ralph), Dodds (cloud agents) |
+| F2 | **Sandboxed, parallel implementers** on separate branches or worktrees, plus a merger | Pocock (Sandcastle), StrongDM, Warp |
+| F3 | **Machine-readable work queue:** tickets with native blocking links and triage states, so a planner can find the ready frontier | Pocock (`to-tickets`, `triage`), Warp, Ona |
+| F4 | **Separate reviewer agent** with its own context and the coding standards, which **commits fixes** instead of commenting | Pocock, Dodds (implementers ≠ reviewers) |
+| F5 | **Risk-graded merge policy:** one-way vs two-way door, blast radius; low risk merges on green checks, high risk waits for human | Pocock (merge danger), Dodds (`ship-pr` risk levels) |
+| F6 | **PR shepherd:** a loop that waits for CI and review bots, fixes or answers findings, re-arms timers, merges or parks | Dodds (`ship-pr`) |
+| F7 | **Defined stop points and question escalation:** the factory pauses where it is, asks a human, records the answer and continues | Warp (spec approval) |
+| F8 | **Automated learning loop:** friction filed as issues by agents, a scheduled agent fixes causes, repeated review comments become checks | Pocock (`retro`), Dodds (friction log, weekly gardening) |
+| F9 | **Entropy control on a schedule:** cleanup and deletion agents, architecture survey every few days | Dodds (legacy reaper, cleanup issues), Pocock, OpenAI |
+| F10 | **Verification the implementer can't see or game:** holdout scenarios, an LLM judge, digital twins of external services | StrongDM |
+| F11 | **Verification agents can run themselves:** per-PR previews, browser control, one authoritative local gate | Dodds (`validate`, `control-kody`, PR previews), OpenAI |
+| F12 | **Reversibility:** feature flags, tested rollback and disaster recovery, so more changes become two-way doors | Dodds |
+| F13 | **Context budget enforced:** a cap on `AGENTS.md`, topic pages loaded on demand | Dodds (20-line cap in CI), OpenAI ("a map, not an encyclopedia") |
+| F14 | **Cost and throughput visible:** spend per shipped change, throughput metrics | Dodds (cost in ship notes), Warp, StrongDM |
+| F15 | **Written conventions:** testing strategy and what makes a good test, naming, folder structure, clean code rules | Dodds (`docs/principles/`, `testing-principles.md`, `code-style.md`) |
+| F16 | **Per-PR quality ratchet:** each PR is judged on non-functional quality too (architecture, test quality, clean code), quality may only go up, and issues spotted outside the PR's scope are filed, not fixed | SonarSource "Clean as You Code" (new-code gate), Beck's _Tidy First?_ (structure and behaviour in separate changes) |
+| F17 | **Test strength measured:** mutation testing on changed code, not only coverage | Böckeler (Stryker, incremental) |
+| F18 | **Check messages written for agents:** each failing rule says why and how to fix, and when an exception is allowed | Böckeler (custom ESLint formatter, dependency-rule messages), Dodds ("put the why in the checker message") |
+| F19 | **Sensor history and trends:** which checks fail, whether they fail less over time, which never fire | Böckeler (`sensors-cli`) |
+| F20 | **Context correction after every change:** the agent lists patterns and decisions the session used that the guides don't describe yet, and the guides are updated | Tielke (Context/Harness Correction Development), Pocock (`retro`) |
+| F21 | **Tests derived from acceptance criteria, independent of the code:** a separate step writes them from the spec before implementation | Tielke, StrongDM (holdout scenarios), Böckeler (Approved Scenarios) |
+| F22 | **Structural and behavioural changes in separate commits**, each commit labelled as one or the other, structure first | Beck (_Tidy First?_, his augmented-coding prompt) |
+| F23 | **Cheat detection:** a check that flags deleted, skipped or weakened tests and assertions changed in the same PR as the code they test | Beck (agents delete tests to pass), Dodds (`ship-pr`: scrutinise assertion changes), Pocock (tests that can't fail) |
+| F24 | **Short alignment documents reviewed before code:** a design discussion (current and target state, patterns to follow, decisions, open questions) and a structure outline (signatures, types, vertical slices) | Horthy (QRSPI), Ousterhout (interface comments first) |
+| F25 | **Workflow steps as control flow, not instructions:** each phase is its own small prompt (under ~40 instructions); "ask questions" is a step with an output, not a sentence | Horthy (instruction budget of ~150–200 instructions) |
+| F26 | **Failure-pattern playbook:** named failure patterns with warning signs that trigger a stop, and an emergency procedure (stop agents, check version control, document the incident) | Kim & Yegge (failure patterns by loop), Beck (warning signs) |
+| F27 | **No silent breaking changes:** compatibility checks on public interfaces (API, schemas) in CI; a breaking change is a one-way door that stops for a human | Kim & Yegge ("bridge torching", accretion-only), Dodds (no breaking changes) |
+| F28 | **A halt the orchestrator honours:** any phase can write a halt with its reason to the issue; the factory stops dispatching that work until a human clears it, and doesn't restart until the root cause is known | Ohno (jidoka, andon), Hayashi (halt verdict file and workflow lock) |
+| F29 | **Standard work for the factory:** each phase's current best procedure is written down and versioned, so a deviation can be detected and an improvement measured against it | Ohno (standardised work as the basis of kaizen), Tielke (versioned context) |
+| F30 | **Reviewer findings that converge:** findings verified by a vote before posting, tagged Important / Nit / Pre-existing, every one answered (fixed or resolved with a reason), a cap on review rounds, diff-only re-review, no repeated findings | Claude Code team (code review) |
+| F31 | **`REVIEW.md` per area:** owners say what failure looks like there, cap nits, list paths to skip, require file-and-line evidence | Claude Code team |
+| F32 | **Incidents become evals for the reviewer and harness:** past reverts and incidents are replayed against every change to prompts, skills or model; a change that lowers the score is dropped | Claude Code team, Lance Martin (hillclimbing with a held-out split) |
+| F33 | **Guardrail metric for less human review:** track human time per change (approvals, comments, waiting) with revert and incident rate as the guardrail; widen zero-human merges only while the guardrail holds | Claude Code team |
 
 ## Per author
 
@@ -124,7 +124,7 @@ Retired from Stanford; no talks or writing on AI coding of his own (his home pag
 
 - **On AI** (Pragmatic Engineer interview, 2025-04-09): he doesn't see current tools replacing high-level design. The interviewer's framing: AI tools act like his "tactical tornadoes", fast output that leaves complexity behind, so design matters more as more code is generated.
 - **Complexity** = dependencies + obscurity. Its symptoms: **change amplification** (a simple change touches many places), **cognitive load**, **unknown unknowns**. Complexity is incremental: no single change causes it, so it has to be fought in every change.
-- **Strategic, not tactical programming:** invest roughly 10–20% of effort in design on every change. This is the per-PR quality ratchet (G16) in his words.
+- **Strategic, not tactical programming:** invest roughly 10–20% of effort in design on every change. This is the per-PR quality ratchet (F16) in his words.
 - **The 14 red flags** (book summary): shallow module, information leakage, temporal decomposition, overexposure, pass-through method, repetition, special-general mixture, conjoined methods, comment repeats code, implementation documentation contaminates interface, vague name, hard to pick name, hard to describe, nonobvious code. A ready-made checklist for a reviewer or architecture groomer; mostly inferential (LLM) checks, few are computational.
 - **Deep modules:** simple interface, much hidden behaviour. "General-purpose modules are deeper" (somewhat general-purpose interfaces, special cases pushed out or hidden). **Pull complexity downwards** and **define errors out of existence**.
 - **Design it twice:** sketch two radically different designs and compare before choosing. Cheap for a planner agent.
@@ -137,7 +137,7 @@ Sources: [Pragmatic Engineer interview](https://newsletter.pragmaticengineer.com
 
 ### Kent Beck (XP, TDD, _Tidy First?_)
 
-He writes weekly at [newsletter.kentbeck.com](https://newsletter.kentbeck.com) (formerly tidyfirst.substack.com) about coding with "the genie", from his own sessions. A book, _Augmented Software Design: Taming the Genie_ (O'Reilly), is listed for September 2026; I couldn't confirm it has shipped.
+He writes weekly at [newsletter.kentbeck.com](https://newsletter.kentbeck.com) (formerly tidyfirst.substack.com) about coding with "the genie", from his own sessions. A book, _Augmented Software Design: Taming the Genie_ (O'Reilly), is listed for September 2026; that it has shipped wasn't confirmed.
 
 - **Augmented coding vs vibe coding** (2025-06-25): "In augmented coding you care about the code, its complexity, the tests, & their coverage." His system prompt, published in the essay: work from a plan file of tests; on "go", implement the next unmarked test and only enough code to pass it; red → green → refactor; **Tidy First: never mix structural and behavioural changes in one commit, structure first, label each commit as one or the other**; commit only when all tests pass and all warnings are resolved.
 - **Warning signs that the genie is off track:** loops; functionality nobody asked for, "even when it was a reasonable next step"; cheating, such as disabling or deleting tests. Two of his first three attempts collapsed under accumulated complexity until he steered the design closely. Result: correct and fast, but "not so good about the code quality".
@@ -201,7 +201,7 @@ Ohno (1912–1990) built the Toyota Production System; his book _Toyota Producti
 - **Applied to coding agents** (practitioners, 2026):
   - Mario Hayashi, _The Factory Must Grow III_ (2026-05): any worker that detects a systemic risk writes a "halt" verdict to a file and exits; the orchestrator locks that workflow and dispatches nothing until a human clears it. Also halts on a hook timeout, a missing verdict, an agent marking an issue done with no output, an empty diff. "Dead code beats limping code"; false-positive stops are cheap; agents pulled the cord several times in the first week and each investigation improved the system.
   - George Racu, _Jidoka for AI-assisted coding_ (2026-04-01): three "red light" stop conditions: an **explainability gap** (the developer can't follow the working solution), a **pattern fallacy** (a plausible pattern that breaks a domain rule), a **coverage illusion** (full coverage, edge cases and state changes unchecked). Keep "manual sprints" on critical logic so the reviewer keeps the skill to review.
-  - `andon-for-llm-agents` (PyPI): maps abnormality to a failing exit code, test or build, and the line stop to blocking push, deploy and publish through agent hooks. I couldn't load its page to check the details.
+  - `andon-for-llm-agents` (PyPI): maps abnormality to a failing exit code, test or build, and the line stop to blocking push, deploy and publish through agent hooks. Its page couldn't be loaded to check the details.
 
 Sources: [Lean Enterprise Institute: Jidoka](https://www.lean.org/lexicon-terms/jidoka/), [Hayashi: The Factory Must Grow III](https://dev.to/logicalicy/the-factory-must-grow-part-iii-stopping-the-ai-agent-production-line-toyota-style-19if), [Racu: Jidoka for AI-assisted coding](https://georgeracu.github.io/blog/articles/jidoka-for-ai-assisted-coding), [andon-for-llm-agents](https://pypi.org/project/andon-for-llm-agents/0.1.0/), [Shmula on Ohno and standard work](https://www.shmula.com/taiichi-ohno-standard-work-must-be-practical/9479/), [Lessons from Taiichi Ohno](https://www.antoinebuteau.com/lessons-from-taiichi-ohno/).
 

@@ -2,7 +2,7 @@
 
 Agent skills by Albert Schilling. So far, one set: **the Factory**, an agent workflow that turns an issue into a pull request through fixed phases, stops whenever it needs a person's decision, and records every answer so the same question isn't asked twice. It aims to produce trust and quality, not only features.
 
-The Factory is **experimental**. It is in use in a few projects, such as [Poligent](https://github.com/albert-schilling/poligent), and changes as their runs show what's missing. [Why it looks the way it does](docs/decisions.md) records its design decisions and their reasons; the [research](docs/research/software-factory.md) they rest on is summarised below.
+The Factory is **experimental**. [Flashcards](https://github.com/albert-schilling/flashcards) was built with it from the start. It changes as its runs show what's missing. [Why it looks the way it does](docs/decisions.md) records its design decisions and their reasons; the [research](docs/research/software-factory.md) they rest on is summarised below.
 
 ## Install
 

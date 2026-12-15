@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Canonize
 
-The opposite direction of `/canon`: conventions written in this repo go back into the canon. The canon lives in `albert-schilling/skills`. This skill only proposes. It files one issue there and changes nothing in either repo.
+The opposite direction of `/canon`: conventions written in this repo go back into the canon. The canon lives in `albert-schilling/skills`. This skill only proposes. It files one issue there and changes no conventions in either repo.
 
 Ask one question at a time, with your recommended answer, and wait for the answer.
 
@@ -16,7 +16,7 @@ Run `npx skills update canon -p -y`. If that changed `.agents/skills/canon/`, st
 
 ## 2. Collect the candidates
 
-If `canonize.md` exists at the repo root, an earlier session left it: resume from it and go to step 3.
+`canonize.md` at the repo root is checked in. Work since the last canon update may already have added items to it (see `general`). Keep them, then add what the diff below finds that the file is missing.
 
 Find the commit that last applied the canon: `git log -1 --format=%H -- .agents/skills/canon`. The candidates are the convention changes since then, committed or not:
 
@@ -24,7 +24,7 @@ Find the commit that last applied the canon: `git log -1 --format=%H -- .agents/
 
 Add any other config file the diff of `git diff --stat <commit>` shows as changed. With no such commit (the canon was never applied here), every rule in those files is a candidate.
 
-Drop what the canon already says, in `.agents/skills/canon/topics/`. Split the rest into items, one rule or finding each. Write them into `canonize.md` and add `canonize.md` to `.git/info/exclude`.
+Drop what the canon already says, in `.agents/skills/canon/topics/`. Split the rest into items, one rule or finding each. Add them to `canonize.md` as open items.
 
 ## 3. Decide each item
 
@@ -45,7 +45,7 @@ Show the yes items and ask whether the list is right. On yes:
 gh issue create -R albert-schilling/skills --label canon --title "Canonize from <repo>: <short summary>" --body-file <file>
 ```
 
-The body lists the items grouped by topic file, each with its proposed wording and its source (file and repo). Then delete `canonize.md` and give the user the issue link.
+The body lists the items grouped by topic file, each with its proposed wording and its source (file and repo). Then delete `canonize.md`, suggest a commit for the deletion and give the user the issue link.
 
 ## canonize.md
 

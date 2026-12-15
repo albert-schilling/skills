@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Canon
 
-The canon is the shared set of conventions for all repos. It lives in `topics/`, one file per part of a stack. The repo owns its own copy of the conventions and may deviate from the canon. This skill brings new canon content into the repo and asks the user wherever it conflicts with what the repo already has.
+The canon is the shared set of conventions for all repos. It lives in `topics/`, one file per kind of decision: design topics say what the system looks like, stack topics say how a tool does it. The repo owns its own copy of the conventions and may deviate from the canon. This skill brings new canon content into the repo and asks the user wherever it conflicts with what the repo already has.
 
 Ask one question at a time, with your recommended answer, and wait for the answer.
 
@@ -20,17 +20,21 @@ Run `npx skills update canon -p -y`. The canon is installed in `.agents/skills/c
 
 ## 2. Scan the repo
 
-Pick the topics that match the stack. Every repo gets `general`, `github` and, with an `nx.json`, `nx-monorepo`.
+Pick the topics that match the repo. Every repo gets `general` and `github`.
 
-| Found in the repo                                    | Topics                      |
-| ---------------------------------------------------- | --------------------------- |
-| `tsconfig.base.json` or `.ts` sources                | `typescript`                |
-| `react` in a `package.json`                          | `react`                     |
-| A Vite app                                           | `web`                       |
-| `expo` in a `package.json`                           | `expo`                      |
-| `Cargo.toml`                                         | `rust`                      |
-| `build.gradle.kts` or a Kotlin/Spring ADR            | `kotlin-spring`             |
-| Postgres in `docker-compose.yml`, an ADR or migration | `postgres`                  |
+| Found in the repo                                           | Topics             |
+| ----------------------------------------------------------- | ------------------ |
+| An ADR choosing a modular monolith                          | `modular-monolith` |
+| A server and clients sharing an API, in code or an ADR      | `api`              |
+| `nx.json`                                                   | `nx-monorepo`      |
+| `pnpm-workspace.yaml` or `pnpm-lock.yaml`                   | `pnpm`             |
+| `tsconfig.base.json` or `.ts` sources                       | `typescript`       |
+| `react` in a `package.json`                                 | `react`            |
+| A web app, in code or an ADR                                | `web`              |
+| `expo` in a `package.json`                                  | `expo`             |
+| `Cargo.toml`                                                | `rust`             |
+| `build.gradle.kts` or a Kotlin/Spring ADR                   | `kotlin-spring`    |
+| Postgres in `docker-compose.yml`, an ADR or migration       | `postgres`         |
 
 A repo without code yet decides its stack in its ADRs: read them. Tell the user which topics you picked and why, and go on unless they object.
 
@@ -50,8 +54,24 @@ Done when every changed rule has been applied, kept or rejected by the user.
 
 ## 4. Suggest skills
 
-Only when the update changed the **Recommended skills** list in `topics/general.md`, or on the first run: list the recommended skills missing from `skills-lock.json`, with the install command. Install nothing.
+Only when the update changed **Recommended skills** below, or on the first run: list the recommended skills missing from `skills-lock.json`, with the install command. Install nothing.
 
 ## 5. Suggest a commit
 
-Run `pnpm validate`, or the repo's equivalent if it has none yet. Write a commit message for the whole change (canon update plus applied conventions) into `commit.md` if the repo uses one, else show it. Ask whether to commit and push.
+Run the repo's validate command (see `general`), or its nearest equivalent if it has none yet. Write a commit message for the whole change (canon update plus applied conventions) into `commit.md` if the repo uses one, else show it. Ask whether to commit and push.
+
+## Recommended skills
+
+Install with `npx skills add mattpocock/skills --skill <name> -p -y`, then run `/setup-matt-pocock-skills` once.
+
+- From `mattpocock/skills`: `ask-matt`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `git-guardrails-claude-code`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `improve-codebase-architecture`, `loop-me`, `pr`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `setup-pre-commit`, `setup-ts-deep-modules`, `tdd`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder`, `wizard`, `writing-for-agents`.
+- From `albert-schilling/skills`: `canon`, `canonize`.
+
+## Writing rules
+
+For topic files and the repo's `docs/conventions/`:
+
+- One rule per bullet, at most 3 sentences. Give the reason in one clause, only when it isn't obvious.
+- Each rule lives in one topic only. Other topics link to it by name.
+- Install steps and how-tos go in Findings or a script, not in Rules.
+- A finding states what surprised us and what to do instead.

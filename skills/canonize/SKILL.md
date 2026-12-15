@@ -33,7 +33,7 @@ For each open item in `canonize.md`, ask: does this belong in the canon? Recomme
 - **Yes** when it would help any repo with that stack: a rule with its reason, or a finding that cost time.
 - **No** when it is about this project's domain or setup only.
 
-On yes, agree on the topic file (`general`, `nx-monorepo`, `typescript`, `react`, `web`, `expo`, `rust`, `kotlin-spring`, `postgres`, `github`, or a new one) and the wording, written for any repo, not this one. Update the item in `canonize.md` right after each answer, so the next session can pick it up.
+On yes, agree on the topic file (one in `.agents/skills/canon/topics/`, or a new one) and the wording, written for any repo, not this one, following the canon's **Writing rules**. Update the item in `canonize.md` right after each answer, so the next session can pick it up.
 
 Done when every item is marked yes or no.
 

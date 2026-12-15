@@ -14,9 +14,9 @@ Keep responses short: the answer, the key facts and what you need from the user.
 
 ## Canon
 
-`skills/canon/topics/` is the canon: shared conventions, one file per part of a stack. Issues labelled `canon` come from `/canonize` in other repos and propose additions.
+`skills/canon/topics/` is the canon: shared conventions, one file per kind of decision. Design topics (`modular-monolith`, `api`) say what the system looks like, stack topics say how a tool does it. Issues labelled `canon` come from `/canonize` in other repos and propose additions.
 
 - Every change to a topic file shows up as a diff in every repo that runs `/canon`, and each conflicting line becomes a question to the user there. Change wording only when the meaning changes.
-- Each rule is one bullet. A finding states what surprised us and what to do instead.
+- Topic files follow **Writing rules** in `skills/canon/SKILL.md`.
 - Rules name tools, not versions.
 - When two repos' proposals conflict, ask the user.

@@ -1,6 +1,6 @@
 # TypeScript
 
-Applies to repos with TypeScript code.
+Applies to repos with TypeScript code. Types sent between server and clients follow `api`.
 
 ## Rules
 
@@ -11,6 +11,7 @@ Applies to repos with TypeScript code.
 - oxlint for all TypeScript, with type-aware rules. Warnings fail CI. Unused disable comments are errors.
 - oxfmt formats all files it supports, including CSS, SCSS and TOML. Stylelint only lints styles.
 - Vitest for unit tests.
+- Pre-commit hook with Lefthook on staged files only: oxfmt, then oxlint with `--fix` (piped, so oxlint sees formatted files), plus the formatters of other languages in parallel. Fixed files are re-staged. Remaining lint warnings block the commit.
 
 ## Imports
 
@@ -33,11 +34,6 @@ Applies to repos with TypeScript code.
 ## Comments
 
 - Document functions, types and module-level constants with TSDoc (`/** ... */`) above them, so editors show it on hover. Plain `//` comments only inside function bodies and in config files.
-
-## API types
-
-- One side is the source of truth for every type sent between server and clients, and the other side's types are generated from it. Nobody writes API types by hand on both sides.
-- JSON fields are camelCase. IDs are strings, since JSON numbers lose precision above 2^53.
 
 ## Findings
 

@@ -24,6 +24,15 @@ Applies to every repo.
 - Comments give the reason in words. They cite no grilling question numbers or chat sessions. If a comment needs a source, name the document.
 - Config files stay close to tool defaults. Each deviation gets a one-line comment saying why.
 
+## Code
+
+- Organize code by feature, each folder holding its code and tests. Shared helpers go in `lib/`.
+- Functional core, imperative shell: domain rules are pure functions with no I/O and no clock. Time comes in as an argument.
+
+## Dependencies
+
+- Dependencies, actions and tools are installed only at versions at least 7 days old, to dodge hijacked releases, which are usually caught within days. Each tool's topic says how it enforces this.
+
 ## Issues
 
 - Issues follow `.github/ISSUE_TEMPLATE/task.md`: Goal, Context, Acceptance criteria, Out of scope, How to verify. Context links the decisions the issue rests on. "Depends on #n" names issues that must be merged first.
@@ -35,7 +44,7 @@ Applies to every repo.
 - Every change comes with tests.
 - A PR that changes what a client shows has before and after screenshots of each changed screen, taken from the running app: web with Playwright at phone (390px) and desktop (1280px) width, native on iOS and Android. Commit them under `.github/pr-screenshots/`, embed them by that commit's SHA (`https://raw.githubusercontent.com/<owner>/<repo>/<sha>/.github/pr-screenshots/<file>`), and delete them in the next commit.
 - PRs are squash-merged, so screenshots and other in-between commits never reach `main`.
-- `pnpm validate` runs locally what CI runs. CI calls the same command, so they can't drift. Repo-wide checks (format, Nx sync, licenses, workspace-wide tools) are `pnpm validate:repo`. `validate` runs them, then lint, typecheck, test and build of the affected projects with `-c ci`.
+- One command runs locally what CI runs, and CI calls the same command, so they can't drift.
 
 ## Findings
 
@@ -43,9 +52,3 @@ Applies to every repo.
 
 - Screenshots on a separate branch get downloaded by every clone, forever. Screenshots in a squash-merged PR's commits don't: GitHub keeps them under `refs/pull/<n>/head`, which plain clones skip, so the SHA links keep working.
 
-## Recommended skills
-
-Install with `npx skills add mattpocock/skills --skill <name> -p -y`, then run `/setup-matt-pocock-skills` once.
-
-- From `mattpocock/skills`: `ask-matt`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `git-guardrails-claude-code`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `improve-codebase-architecture`, `loop-me`, `pr`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `setup-pre-commit`, `setup-ts-deep-modules`, `tdd`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder`, `wizard`, `writing-for-agents`.
-- From `albert-schilling/skills`: `canon`, `canonize`.

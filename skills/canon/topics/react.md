@@ -4,7 +4,6 @@ Applies to repos with React or React Native clients.
 
 ## Rules
 
-- Organize code by feature, each folder holding its components, hooks, queries and tests. Shared helpers go in `lib/`.
 - Server state lives in the TanStack Query cache. Pushed updates (SSE, websockets) write into existing cache entries with `setQueryData`.
 - Local state: `useState` or `useReducer`. Shared state: React Context, or a Zustand store when re-renders must be controlled finely.
 - Derive values during render. Store only the source values.

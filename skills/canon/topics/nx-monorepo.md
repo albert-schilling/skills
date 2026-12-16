@@ -5,7 +5,7 @@ Applies to repos with an `nx.json`.
 ## Rules
 
 - Apps live in `apps/`, libs in `libs/`, repo scripts in `tools/`. Apps import from libs only. Libs never import from apps.
-- Every TS project gets a `type:` tag (`app`, `lib` or `tool`) and a `scope:` tag (`shared` or one per client, for example `web`, `mobile`). Clients may use `shared`, never each other. The Nx module boundaries rule in `.oxlintrc.json` enforces it.
+- Every TS project gets a `type:` tag (`app`, `lib`, `tool` or `e2e`) and a `scope:` tag (`shared` or one per client, for example `web`, `mobile`). Clients may use `shared`, never each other. The Nx module boundaries rule in `.oxlintrc.json` enforces it.
 - Nx settings (name, tags, extra targets) go in each project's `project.json`, never in the `nx` field of `package.json`.
 - No Nx Cloud: `neverConnectToCloud: true` in `nx.json`. CI keeps the Nx cache with GitHub's cache (`NX_CACHE_DIRECTORY: .nx/cache`).
 - `pnpm validate` is the command that runs locally what CI runs. Repo-wide checks (format, Nx sync, licenses, workspace-wide tools) are `pnpm validate:repo`. `validate` runs them, then lint, typecheck, test and build of the affected projects. Lint warnings fail through oxlint's config (see `typescript`), so `validate` needs no `ci` configuration.

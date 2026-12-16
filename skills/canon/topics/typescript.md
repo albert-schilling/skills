@@ -40,4 +40,5 @@ Applies to repos with TypeScript code. Types sent between server and clients fol
 - In oxlint, a rule set in a later override replaces the same rule from an earlier one. Repeat the shared patterns in each override.
 - oxlint's regexes (for example `no-restricted-imports` `regex` patterns) have no lookahead: a pattern with `(?!…)` silently matches nothing. Use `group` patterns with `!` negation instead.
 - `npx skills` checks the hashes of installed skills, so formatting them breaks updates. Formatters skip `.agents/` (oxfmt: `ignorePatterns`).
+- `import/extensions: always` also flags package imports such as `react`. Set `ignorePackages: true`, so only our own files need an extension.
 - oxfmt is beta. If it causes trouble, switch to Prettier, whose output is nearly identical.

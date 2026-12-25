@@ -6,7 +6,7 @@ If your agent comes with a `simplify` skill, as Claude Code does, call it and na
 
 ## Look for
 
-Read the whole diff once per point:
+Check every changed file against each point:
 
 - **Reuse:** new code that repeats a helper, component, constant or type the repo, its dependencies or the platform already has. Search for each before you decide.
 - **Simplification:** state that can be derived, parameters and options nobody uses, copies with small differences, needless nesting or wrappers, dead code, comments that repeat the code.
@@ -19,4 +19,4 @@ Read the whole diff once per point:
 - Report the rest as judgement calls: anything that changes behavior, a public interface or a documented convention, or that needs a larger rewrite.
 - Report a bug you come across. Fixing it is the implementer's job.
 
-Done when every changed file was checked for every point, and each find is applied, reported or dropped as not worth it.
+Done when each find is applied, reported or dropped as not worth it.

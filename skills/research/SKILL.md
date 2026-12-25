@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a question in trusted primary sources and report findings with a source for every claim. Use when the user wants a topic, library, API or best practice researched, or before a change that picks a technology, sets something later work builds on, or touches security, privacy or accessibility.
+description: Research a question in primary sources and report the findings with links. Use when the user wants something researched, or before a change that picks a technology, sets something later work builds on, or touches security, privacy or accessibility.
 ---
 
 # Research
@@ -41,6 +41,5 @@ Done when every question is answered or named as open, and every claim has a sou
 
 Open the sources the recommendation rests on and confirm they say what is claimed. Send gaps back to the researcher.
 
-Deliver the findings where the user asked for them. Otherwise give them in the chat, and offer to save them as a Markdown file where the repo keeps such notes. When another skill called this one, that skill says where they go: deliver them there first, so they aren't lost, and follow its steps for the decisions.
-
-Otherwise ask the user the open decisions, one at a time, each with the options, their consequences and your recommendation.
+- **Another skill called this one:** deliver the findings where it says, first, so they aren't lost, and follow its steps for the decisions.
+- **The user asked:** deliver them where the user wants them, or else in the chat with an offer to save them as a Markdown file where the repo keeps such notes. Then ask the open decisions, one at a time, each with the options, their consequences and your recommendation.

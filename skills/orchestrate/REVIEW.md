@@ -15,7 +15,7 @@ Does the change fit this codebase?
 
 ## Spec axis
 
-Does the change do what was asked? The spec is the issue, the user's decisions, in the `## Research` comment the orchestrator linked and in the PR description.
+Does the change do what was asked? The spec is the issue plus the user's decisions, which are in the `## Research` comment the orchestrator linked and in the PR description.
 
 - **Missing:** requirements and acceptance criteria that aren't met, or only in part.
 - **Wrong:** requirements that look done but behave differently.

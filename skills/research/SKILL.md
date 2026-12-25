@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a question in primary sources and report the findings with links. Use when the user wants something researched, or before a change that picks a technology, sets something later work builds on, or touches security, privacy or accessibility.
+description: Research a question in primary sources and report the findings with links. Use when the user wants something researched, or before a change that picks a library, service or platform feature or uses one for the first time, sets something later work builds on, or touches security, privacy or accessibility.
 ---
 
 # Research

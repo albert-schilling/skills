@@ -54,7 +54,7 @@ Done when every changed rule has been applied, kept or rejected by the user.
 
 ## 4. Suggest skills
 
-Only when the update changed **Recommended skills** below, or on the first run: list the recommended skills missing from `skills-lock.json`, with the install command. Install nothing.
+Only when the update changed **Recommended skills** below, or on the first run: list the recommended skills missing from `skills-lock.json` or installed there from another source, with the install command. Install nothing.
 
 ## 5. Suggest a commit
 
@@ -62,7 +62,7 @@ Run the repo's validate command (see `general`), or its nearest equivalent if it
 
 ## Recommended skills
 
-Install with `npx skills add mattpocock/skills --skill <name> -p -y`, then run `/setup-matt-pocock-skills` once.
+Install with `npx skills add <source> --skill <name> -p -y`. After the ones from `mattpocock/skills`, run `/setup-matt-pocock-skills` once.
 
 - From `mattpocock/skills`: `ask-matt`, `claude-handoff`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `git-guardrails-claude-code`, `grill-me`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `improve-codebase-architecture`, `loop-me`, `pr`, `prototype`, `retro`, `setup-matt-pocock-skills`, `setup-pre-commit`, `setup-ts-deep-modules`, `tdd`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder`, `wizard`, `writing-for-agents`.
 - From `albert-schilling/skills`: `canon`, `canonize`, `orchestrate`, `research`.

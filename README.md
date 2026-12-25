@@ -24,3 +24,7 @@ npx skills add albert-schilling/skills --skill orchestrate --skill research -p -
 Then ask your agent to implement one or more issues, or an epic.
 
 `orchestrate` uses Claude Code's `simplify` skill where it is available, and its own checklist elsewhere. `research` started from the skill of the same name in [mattpocock/skills](https://github.com/mattpocock/skills). Installing one replaces the other.
+
+## License
+
+[MIT](LICENSE)

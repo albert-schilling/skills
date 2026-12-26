@@ -10,13 +10,13 @@ You are the **orchestrator**: the session that talks to the user. Subagents do t
 
 If you were started as a subagent, read [SUBAGENT.md](SUBAGENT.md) instead of this file.
 
-Each issue ends as one PR. The user merges it, never you.
+Each issue ends as one PR, which the user reviews and merges. Merge a PR yourself only when the user explicitly asks you to merge that PR, and only while its checks pass and it has no conflict.
 
 ## Rules for the whole run
 
 ### The repo comes first
 
-This skill needs no setup in the repo. Where the repo has its own rules, in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a PR template or its docs, they win over this skill's defaults. Two things stay as they are here: only the user merges, and subagents commit and push on their issue's branch.
+This skill needs no setup in the repo. Where the repo has its own rules, in `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, a PR template or its docs, they win over this skill's defaults. Two things stay as they are here: you merge only when the user explicitly asks, and subagents commit and push on their issue's branch.
 
 Before the first issue starts, find out:
 

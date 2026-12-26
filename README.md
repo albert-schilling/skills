@@ -4,7 +4,7 @@ Agent skills I use across my repos.
 
 - **canon**: shared conventions for agents, docs, CI, Dependabot and tool configs, one topic per part of a stack. `/canon` brings canon updates into a repo and asks about each conflict.
 - **canonize**: `/canonize` finds conventions a repo added since its last canon update and files the ones worth sharing as an issue here.
-- **orchestrate**: implements GitHub issues or an epic with subagents that research, implement, simplify and review, up to three issues at once. Each issue ends as one PR, and you merge it.
+- **orchestrate**: implements GitHub issues or an epic with subagents that research, implement, simplify and review, up to three issues at once. Each issue ends as one PR, which you review and merge. The orchestrator merges only when you ask it to.
 - **research**: answers questions from primary sources, with a link for every claim. Works alone, and `orchestrate` uses it before it implements.
 
 ## Install
